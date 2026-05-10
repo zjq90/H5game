@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>水果合成大作战</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="header">
+            <div class="score-panel">
+                <div class="score-item">
+                    <span class="label">当前分数</span>
+                    <span id="current-score" class="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">历史最高</span>
+                    <span id="high-score" class="score">0</span>
+                </div>
+            </div>
+            <div class="next-fruit-panel">
+                <span class="label">下一个</span>
+                <div id="next-fruit"></div>
+            </div>
+        </div>
+        
+        <div id="game-area">
+            <canvas id="game-canvas"></canvas>
+            <div id="dead-line"></div>
+        </div>
+        
+        <div id="controls">
+            <button id="start-btn">开始游戏</button>
+            <button id="mode-toggle">限时模式</button>
+            <button id="sound-toggle">🔊</button>
+        </div>
+        
+        <div id="start-screen" class="overlay">
+            <div class="overlay-content">
+                <h1>水果合成大作战</h1>
+                <p class="subtitle">合成西瓜，挑战高分！</p>
+                <div class="rules">
+                    <h3>游戏规则：</h3>
+                    <ul>
+                        <li>点击屏幕控制水果掉落位置</li>
+                        <li>相同水果碰撞会合成更高级水果</li>
+                        <li>合成西瓜可获得100分</li>
+                        <li>水果堆到红线，游戏结束</li>
+                    </ul>
+                </div>
+                <button id="play-btn">开始游戏</button>
+            </div>
+        </div>
+        
+        <div id="game-over-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>游戏结束</h2>
+                <div class="final-score">
+                    <p>本次得分：<span id="final-score">0</span></p>
+                    <p>历史最高：<span id="final-high-score">0</span></p>
+                </div>
+                <div id="new-record" class="hidden">🎉 新纪录！</div>
+                <button id="restart-btn">再来一局</button>
+            </div>
+        </div>
+        
+        <div id="effects-container"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/fruit.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
