@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #0a0a0a;
+    color: #fff;
+    overflow: hidden;
+}
+
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+#topBar {
+    height: 50px;
+    background: linear-gradient(180deg, #2d3436 0%, #1e272e 100%);
+    border-bottom: 2px solid #e17055;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: 0 2px 10px rgba(225, 112, 85, 0.3);
+}
+
+.statBox {
+    display: flex;
+    align-items: center;
+    margin-right: 25px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid #636e72;
+}
+
+.statIcon {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.statLabel {
+    color: #b2bec3;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+.statValue {
+    color: #00cec9;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 0 0 5px #00cec9;
+}
+
+#gameTitle {
+    flex: 1;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fdcb6e;
+    text-shadow: 0 0 10px #e17055, 2px 2px 0 #000;
+    letter-spacing: 3px;
+}
+
+.actionBtn {
+    background: linear-gradient(180deg, #0984e3 0%, #0652DD 100%);
+    color: white;
+    border: 2px solid #74b9ff;
+    padding: 8px 16px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.actionBtn:hover {
+    background: linear-gradient(180deg, #74b9ff 0%, #0984e3 100%);
+    box-shadow: 0 0 15px rgba(116, 185, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.actionBtn:active {
+    transform: translateY(0);
+}
+
+.actionBtn:disabled {
+    background: #636e72;
+    border-color: #2d3436;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.actionBtn.danger {
+    background: linear-gradient(180deg, #d63031 0%, #c0392b 100%);
+    border-color: #ff7675;
+}
+
+.actionBtn.danger:hover {
+    background: linear-gradient(180deg, #ff7675 0%, #d63031 100%);
+    box-shadow: 0 0 15px rgba(255, 118, 117, 0.5);
+}
+
+.actionBtn.large {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+#mainArea {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+#gameCanvasContainer {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    background: #0a0a0a;
+}
+
+#tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00cec9;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 100;
+    max-width: 250px;
+    box-shadow: 0 0 20px rgba(0, 206, 201, 0.3);
+}
+
+#tooltip.hidden {
+    display: none;
+}
+
+#sidePanel {
+    width: 280px;
+    background: linear-gradient(90deg, #1e272e 0%, #2d3436 100%);
+    border-left: 2px solid #e17055;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.panelTitle {
+    color: #fdcb6e;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e17055;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#towerShop {
+    margin-bottom: 20px;
+}
+
+#towerList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.towerCard {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #636e72;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.towerCard:hover {
+    border-color: #00cec9;
+    box-shadow: 0 0 10px rgba(0, 206, 201, 0.3);
+    transform: translateX(5px);
+}
+
+.towerCard.selected {
+    border-color: #fdcb6e;
+    box-shadow: 0 0 15px rgba(253, 203, 110, 0.5);
+    background: rgba(253, 203, 110, 0.1);
+}
+
+.towerCard.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.towerCard.disabled:hover {
+    transform: none;
+    border-color: #636e72;
+    box-shadow: none;
+}
+
+.towerCardHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.towerCardIcon {
+    font-size: 28px;
+    margin-right: 10px;
+}
+
+.towerCardName {
+    font-weight: bold;
+    color: #dfe6e9;
+    font-size: 14px;
+}
+
+.towerCardCost {
+    color: #00b894;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.towerCardDesc {
+    font-size: 11px;
+    color: #b2bec3;
+    line-height: 1.4;
+}
+
+.towerCardStats {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #636e72;
+}
+
+#towerInfo {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #00cec9;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+#towerDetails {
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#towerDetails .detailLabel {
+    color: #b2bec3;
+    display: inline-block;
+    width: 80px;
+}
+
+#towerDetails .detailValue {
+    color: #dfe6e9;
+    font-weight: bold;
+}
+
+#towerInfo .actionBtn {
+    width: 100%;
+    margin: 5px 0;
+}
+
+#waveInfo {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #636e72;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+#waveDetails {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #dfe6e9;
+}
+
+#waveDetails .waveStat {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+#waveDetails .waveLabel {
+    color: #b2bec3;
+}
+
+#waveDetails .waveValue {
+    color: #fdcb6e;
+    font-weight: bold;
+}
+
+#gameOverOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.gameOverBox {
+    background: linear-gradient(180deg, #2d3436 0%, #1e272e 100%);
+    border: 3px solid #e17055;
+    border-radius: 8px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(225, 112, 85, 0.5);
+}
+
+#gameOverTitle {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px #000;
+    letter-spacing: 5px;
+}
+
+#gameOverTitle.victory {
+    color: #00b894;
+}
+
+#gameOverTitle.defeat {
+    color: #d63031;
+}
+
+#gameOverMessage {
+    font-size: 18px;
+    color: #dfe6e9;
+    margin-bottom: 30px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e272e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #636e72;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cec9;
+}

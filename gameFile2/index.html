@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>军事塔防 - Military Tower Defense</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="topBar">
+            <div class="statBox">
+                <span class="statIcon">💰</span>
+                <span class="statLabel">金币</span>
+                <span id="goldDisplay" class="statValue">500</span>
+            </div>
+            <div class="statBox">
+                <span class="statIcon">❤️</span>
+                <span class="statLabel">生命</span>
+                <span id="livesDisplay" class="statValue">20</span>
+            </div>
+            <div class="statBox">
+                <span class="statIcon">🌊</span>
+                <span class="statLabel">波次</span>
+                <span id="waveDisplay" class="statValue">0</span>
+            </div>
+            <div class="statBox">
+                <span class="statIcon">👹</span>
+                <span class="statLabel">敌人</span>
+                <span id="enemiesDisplay" class="statValue">0</span>
+            </div>
+            <div id="gameTitle">军事塔防</div>
+            <button id="startWaveBtn" class="actionBtn">开始下一波</button>
+            <button id="pauseBtn" class="actionBtn">暂停</button>
+        </div>
+
+        <div id="mainArea">
+            <div id="gameCanvasContainer">
+                <canvas id="gameCanvas"></canvas>
+                <div id="tooltip"></div>
+            </div>
+            
+            <div id="sidePanel">
+                <div id="towerShop">
+                    <div class="panelTitle">防御塔</div>
+                    <div id="towerList"></div>
+                </div>
+                
+                <div id="towerInfo" style="display: none;">
+                    <div class="panelTitle">塔信息</div>
+                    <div id="towerDetails"></div>
+                    <button id="upgradeBtn" class="actionBtn">升级</button>
+                    <button id="sellBtn" class="actionBtn danger">出售</button>
+                    <button id="cancelSelectBtn" class="actionBtn">取消选择</button>
+                </div>
+                
+                <div id="waveInfo">
+                    <div class="panelTitle">波次信息</div>
+                    <div id="waveDetails">准备开始...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameOverOverlay" style="display: none;">
+        <div class="gameOverBox">
+            <h1 id="gameOverTitle">游戏结束</h1>
+            <p id="gameOverMessage"></p>
+            <button id="restartBtn" class="actionBtn large">重新开始</button>
+        </div>
+    </div>
+
+    <script src="js/core/constants.js"></script>
+    <script src="js/core/pathfinding.js"></script>
+    <script src="js/core/util.js"></script>
+    <script src="js/game/map.js"></script>
+    <script src="js/game/tower.js"></script>
+    <script src="js/game/enemy.js"></script>
+    <script src="js/game/projectile.js"></script>
+    <script src="js/game/waveManager.js"></script>
+    <script src="js/game/game.js"></script>
+    <script src="js/ui/audio.js"></script>
+    <script src="js/ui/interface.js"></script>
+    <script src="js/core/main.js"></script>
+</body>
+</html>
