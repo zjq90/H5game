@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>五子棋 - 人机对战</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1>五子棋</h1>
+            <div class="game-info">
+                <div class="turn-indicator">
+                    <span class="turn-label">当前回合：</span>
+                    <span class="turn-color" id="turn-color">黑棋（玩家）</span>
+                </div>
+                <div class="difficulty-display">
+                    <span>难度：</span>
+                    <span id="difficulty-text">中等</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="board-container" id="board-container">
+                <canvas id="game-board"></canvas>
+            </div>
+        </main>
+
+        <div class="game-controls">
+            <div class="control-row">
+                <button class="btn" id="btn-undo">悔棋</button>
+                <button class="btn" id="btn-restart">重新开始</button>
+                <button class="btn" id="btn-history">对局记录</button>
+                <button class="btn" id="btn-sound">音效：开</button>
+            </div>
+            <div class="control-row">
+                <label for="difficulty">选择难度：</label>
+                <select id="difficulty" class="select-input">
+                    <option value="easy">简单</option>
+                    <option value="medium" selected>中等</option>
+                    <option value="hard">困难</option>
+                    <option value="expert">专家</option>
+                </select>
+            </div>
+            <div class="control-row">
+                <label for="zoom">缩放：</label>
+                <input type="range" id="zoom" min="0.5" max="2" step="0.1" value="1" class="slider-input">
+                <span id="zoom-value">100%</span>
+            </div>
+        </div>
+
+        <div class="modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2 id="game-result">游戏结束</h2>
+                <p id="winner-text"></p>
+                <button class="btn" id="btn-play-again">再来一局</button>
+            </div>
+        </div>
+
+        <div class="modal" id="history-modal">
+            <div class="modal-content history-content">
+                <h2>对局记录</h2>
+                <div class="history-list" id="history-list"></div>
+                <button class="btn" id="btn-close-history">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
