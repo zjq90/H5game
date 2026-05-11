@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1e 100%);
+}
+
+.touch-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.touch-controls.hidden {
+    display: none;
+}
+
+.d-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+    gap: 5px;
+    pointer-events: auto;
+}
+
+.d-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(5px);
+}
+
+.d-btn:active, .d-btn.active {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0.95);
+}
+
+.d-btn:nth-child(1) { grid-column: 1; grid-row: 2; }
+.d-btn:nth-child(2) { grid-column: 3; grid-row: 2; }
+.d-btn:nth-child(3) { grid-column: 2; grid-row: 1; }
+.d-btn:nth-child(4) { grid-column: 2; grid-row: 3; }
+
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    pointer-events: auto;
+    align-items: flex-end;
+}
+
+.action-btn {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 100, 100, 0.6);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(5px);
+}
+
+.action-btn:active, .action-btn.active {
+    background: rgba(255, 100, 100, 0.8);
+    transform: scale(0.95);
+}
+
+#btn-jump {
+    background: rgba(100, 150, 255, 0.6);
+}
+
+#btn-jump:active, #btn-jump.active {
+    background: rgba(100, 150, 255, 0.8);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .touch-controls {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .d-pad {
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(3, 50px);
+    }
+    
+    .d-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .action-btn {
+        width: 65px;
+        height: 65px;
+        font-size: 14px;
+    }
+}

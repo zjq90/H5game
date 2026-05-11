@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Metal Storm - 横版射击游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="touch-controls" class="touch-controls hidden">
+        <div class="d-pad">
+            <button id="btn-left" class="d-btn">◀</button>
+            <button id="btn-right" class="d-btn">▶</button>
+            <button id="btn-up" class="d-btn">▲</button>
+            <button id="btn-down" class="d-btn">▼</button>
+        </div>
+        <div class="action-buttons">
+            <button id="btn-jump" class="action-btn">JUMP</button>
+            <button id="btn-shoot" class="action-btn">SHOOT</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="js/config/GameConfig.js"></script>
+    <script src="js/config/DifficultyConfig.js"></script>
+    <script src="js/utils/InputManager.js"></script>
+    <script src="js/systems/AudioManager.js"></script>
+    <script src="js/entities/Bullet.js"></script>
+    <script src="js/entities/EnemyBullet.js"></script>
+    <script src="js/weapons/Weapon.js"></script>
+    <script src="js/weapons/Pistol.js"></script>
+    <script src="js/weapons/Shotgun.js"></script>
+    <script src="js/weapons/MachineGun.js"></script>
+    <script src="js/weapons/Laser.js"></script>
+    <script src="js/weapons/Rocket.js"></script>
+    <script src="js/weapons/Flamethrower.js"></script>
+    <script src="js/weapons/WeaponManager.js"></script>
+    <script src="js/entities/PowerUp.js"></script>
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    <script src="js/entities/Grunt.js"></script>
+    <script src="js/entities/Gunner.js"></script>
+    <script src="js/entities/Boss.js"></script>
+    <script src="js/entities/Platform.js"></script>
+    <script src="js/entities/Trap.js"></script>
+    <script src="js/entities/Destructible.js"></script>
+    <script src="js/entities/Explosion.js"></script>
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/OptionsScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/PauseScene.js"></script>
+    <script src="js/scenes/GameOverScene.js"></script>
+    <script src="js/scenes/VictoryScene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
