@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>天文轨道模拟器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <div id="ui-panel">
+            <header class="panel-header">
+                <h1>🌌 天文轨道模拟器</h1>
+            </header>
+            
+            <div class="panel-section">
+                <h3>行星参数</h3>
+                <div class="slider-group">
+                    <label>行星质量</label>
+                    <div class="slider-row">
+                        <input type="range" id="mass-slider" min="1" max="100" value="30">
+                        <span id="mass-value">30</span>
+                    </div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>初始速度</label>
+                    <div class="slider-row">
+                        <input type="range" id="velocity-slider" min="1" max="100" value="50">
+                        <span id="velocity-value">50</span>
+                    </div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>轨道倾角</label>
+                    <div class="slider-row">
+                        <input type="range" id="inclination-slider" min="0" max="180" value="0">
+                        <span id="inclination-value">0°</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>时间控制</h3>
+                <div class="slider-group">
+                    <label>时间缩放</label>
+                    <div class="slider-row">
+                        <input type="range" id="time-slider" min="0.1" max="5" step="0.1" value="1">
+                        <span id="time-value">1.0x</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>操作按钮</h3>
+                <div class="button-group">
+                    <button id="btn-add" class="btn btn-primary">添加行星</button>
+                    <button id="btn-clear" class="btn btn-danger">清空轨道</button>
+                    <button id="btn-pause" class="btn btn-secondary">暂停</button>
+                    <button id="btn-reset" class="btn btn-info">重置</button>
+                </div>
+            </div>
+            
+            <div class="panel-section info-panel">
+                <h3>📊 轨道信息</h3>
+                <div id="orbit-info">
+                    <p>行星数量: <span id="planet-count">0</span></p>
+                    <p>总动能: <span id="total-ke">0</span> J</p>
+                    <p>开普勒验证: <span id="kepler-status">--</span></p>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>🎵 音效</h3>
+                <div class="slider-group">
+                    <label>音量</label>
+                    <div class="slider-row">
+                        <input type="range" id="volume-slider" min="0" max="100" value="70">
+                        <span id="volume-value">70%</span>
+                    </div>
+                </div>
+                <button id="btn-sound" class="btn btn-secondary">启用音效</button>
+            </div>
+            
+            <footer class="panel-footer">
+                <p>🖱️ 拖动移动 | 滚轮缩放 | 点击添加行星</p>
+            </footer>
+        </div>
+        
+        <div id="collision-overlay" class="hidden">
+            <div class="collision-message">
+                <h2>💥 行星碰撞!</h2>
+                <p>两个行星发生了碰撞</p>
+                <button id="btn-restart" class="btn btn-primary">重新开始</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/core/Vector2D.js"></script>
+    <script src="js/core/Planet.js"></script>
+    <script src="js/core/GameState.js"></script>
+    <script src="js/physics/PhysicsEngine.js"></script>
+    <script src="js/physics/KeplerValidator.js"></script>
+    <script src="js/audio/AudioSystem.js"></script>
+    <script src="js/ui/UIController.js"></script>
+    <script src="js/ui/InputHandler.js"></script>
+    <script src="js/core/Renderer.js"></script>
+    <script src="js/core/Game.js"></script>
+    
+    <script>
+        window.addEventListener('load', () => {
+            const game = new Game();
+            game.init();
+        });
+    </script>
+</body>
+</html>
