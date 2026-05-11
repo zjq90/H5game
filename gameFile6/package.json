@@ -1,0 +1,21 @@
+{
+  "name": "classic-tank-battle",
+  "version": "1.0.0",
+  "description": "经典坦克大战网页游戏",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "tank",
+    "game",
+    "phaser",
+    "html5"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "phaser": "^3.80.1"
+  }
+}

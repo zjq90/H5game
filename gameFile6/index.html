@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经典坦克大战</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+        }
+        
+        #game-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        #game-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        #game-container canvas {
+            border: 3px solid #4a90d9;
+            border-radius: 8px;
+            image-rendering: pixelated;
+            box-shadow: 0 0 30px rgba(74, 144, 217, 0.3);
+        }
+        
+        #info-panel {
+            width: 280px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #4a90d9;
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .panel-section {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .panel-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .panel-title {
+            color: #f59e0b;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        
+        .stat-label {
+            color: #9ca3af;
+        }
+        
+        .stat-value {
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .control-key {
+            background: #374151;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: #fbbf24;
+            font-family: monospace;
+        }
+        
+        .control-desc {
+            color: #9ca3af;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            z-index: 10;
+            border-radius: 8px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        h1 {
+            font-size: 56px;
+            background: linear-gradient(to bottom, #ff6600, #ff9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-btn {
+            padding: 18px 60px;
+            font-size: 20px;
+            background: linear-gradient(to bottom, #4a90d9, #2563eb);
+            border: 2px solid #1e40af;
+            color: white;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+            min-width: 220px;
+        }
+        
+        .menu-btn:hover {
+            background: linear-gradient(to bottom, #60a5fa, #3b82f6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .menu-btn:active {
+            transform: translateY(0);
+        }
+        
+        .controls-box {
+            background: rgba(55, 65, 81, 0.5);
+            padding: 25px 35px;
+            border-radius: 12px;
+            border: 1px solid #4b5563;
+        }
+        
+        .controls-box h3 {
+            color: #f59e0b;
+            margin-bottom: 18px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .controls-box p {
+            color: #d1d5db;
+            font-size: 15px;
+            line-height: 2.2;
+            text-align: center;
+        }
+        
+        .controls-box p span {
+            background: #374151;
+            padding: 3px 10px;
+            border-radius: 4px;
+            color: #fbbf24;
+            font-family: monospace;
+            margin: 0 5px;
+        }
+        
+        .game-over-text {
+            font-size: 56px;
+            color: #ef4444;
+            text-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+        
+        .victory-text {
+            font-size: 56px;
+            color: #22c55e;
+            text-shadow: 0 4px 8px rgba(34, 197, 94, 0.4);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+        
+        .score-display {
+            font-size: 22px;
+            color: #fff;
+            margin: 15px 0;
+        }
+        
+        .score-display span {
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        .level-text {
+            font-size: 28px;
+            color: #60a5fa;
+            margin-bottom: 25px;
+        }
+        
+        .level-text span {
+            font-weight: bold;
+        }
+        
+        .powerup-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .powerup-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .powerup-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-wrapper">
+        <div id="game-container">
+            <div id="main-menu" class="overlay">
+                <h1>经典坦克大战</h1>
+                <p class="subtitle">CLASSIC TANK BATTLE</p>
+                <div class="button-group">
+                    <button class="menu-btn" id="start-btn">开始游戏</button>
+                    <button class="menu-btn" id="random-level-btn">随机关卡</button>
+                </div>
+                <div class="controls-box">
+                    <h3>🎮 游戏控制</h3>
+                    <p><span>↑ ↓ ← →</span> 或 <span>W A S D</span> 移动坦克</p>
+                    <p><span>空格</span> 或 <span>J</span> 发射子弹</p>
+                    <p><span>M</span> 切换单发/连发模式</p>
+                    <p><span>P</span> 暂停游戏</p>
+                </div>
+            </div>
+            
+            <div id="game-over" class="overlay hidden">
+                <div class="game-over-text">💀 游戏结束</div>
+                <div class="score-display">最终得分: <span id="final-score">0</span></div>
+                <div class="level-text">到达关卡: <span id="final-level">1</span></div>
+                <div class="button-group">
+                    <button class="menu-btn" id="restart-btn">重新开始</button>
+                    <button class="menu-btn" id="menu-btn">返回菜单</button>
+                </div>
+            </div>
+            
+            <div id="victory" class="overlay hidden">
+                <div class="victory-text">🏆 关卡完成!</div>
+                <div class="score-display">得分: <span id="level-score">0</span></div>
+                <div class="button-group">
+                    <button class="menu-btn" id="next-level-btn">下一关</button>
+                    <button class="menu-btn" id="menu-btn-victory">返回菜单</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="info-panel">
+            <div class="panel-section">
+                <div class="panel-title">📊 游戏状态</div>
+                <div class="stat-item">
+                    <span class="stat-label">得分</span>
+                    <span class="stat-value" id="stat-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">关卡</span>
+                    <span class="stat-value" id="stat-level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">生命</span>
+                    <span class="stat-value" id="stat-lives">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">击杀</span>
+                    <span class="stat-value" id="stat-kills">0</span>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <div class="panel-title">⌨️ 操作说明</div>
+                <div class="control-item">
+                    <span class="control-key">↑ ↓ ← →</span>
+                    <span class="control-desc">移动坦克</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">W A S D</span>
+                    <span class="control-desc">移动坦克</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">空格 / J</span>
+                    <span class="control-desc">发射子弹</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">M</span>
+                    <span class="control-desc">切换射击模式</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">P</span>
+                    <span class="control-desc">暂停游戏</span>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <div class="panel-title">💎 道具说明</div>
+                <div class="powerup-list">
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #fbbf24;"></div>
+                        <span>星星 - 升级火力</span>
+                    </div>
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #60a5fa;"></div>
+                        <span>时钟 - 冻结敌人</span>
+                    </div>
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #ef4444;"></div>
+                        <span>炸弹 - 清屏</span>
+                    </div>
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #92400e;"></div>
+                        <span>铁锹 - 加固基地</span>
+                    </div>
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #22c55e;"></div>
+                        <span>坦克 - 加生命</span>
+                    </div>
+                    <div class="powerup-item">
+                        <div class="powerup-icon" style="background: #8b5cf6;"></div>
+                        <span>头盔 - 无敌</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
