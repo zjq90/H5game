@@ -1,0 +1,21 @@
+{
+    "name": "five-elements-shooter",
+    "version": "1.0.0",
+    "description": "一款使用HTML5+Phaser.js开发的飞行射击游戏",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "npx http-server -p 8080 -o"
+    },
+    "keywords": [
+        "game",
+        "phaser",
+        "shooter",
+        "html5"
+    ],
+    "author": "AI Developer",
+    "license": "MIT",
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    }
+}
