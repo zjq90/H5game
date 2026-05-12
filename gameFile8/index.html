@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双截龙 - 横版闯关游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            position: relative;
+        }
+        #game-container canvas {
+            display: block;
+        }
+        #level-select {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        #level-select h1 {
+            color: #fff;
+            font-size: 48px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px #ff0000;
+        }
+        .level-btn {
+            padding: 15px 40px;
+            margin: 10px;
+            font-size: 20px;
+            background: linear-gradient(180deg, #ff4444, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .level-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff0000;
+        }
+        .controls-info {
+            color: #aaa;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="level-select">
+            <h1>双截龙 - 关卡选择</h1>
+            <button class="level-btn" onclick="startLevel(1)">第一关 - 街头</button>
+            <button class="level-btn" onclick="startLevel(2)">第二关 - 工厂</button>
+            <button class="level-btn" onclick="startLevel(3)">第三关 - BOSS战</button>
+            <div class="controls-info">
+                <p>玩家1: WASD移动 | J轻击 | K中击 | L重击</p>
+                <p>玩家2: 方向键移动 | 1轻击 | 2中击 | 3重击</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="src/config/gameConfig.js"></script>
+    <script src="src/utils/objectPool.js"></script>
+    <script src="src/utils/effects.js"></script>
+    <script src="src/systems/combatSystem.js"></script>
+    <script src="src/systems/animationSystem.js"></script>
+    <script src="src/entities/player.js"></script>
+    <script src="src/entities/enemy.js"></script>
+    <script src="src/scenes/gameScene.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
