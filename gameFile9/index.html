@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q版炸弹人 - Bomberman</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-title">
+            <h1>💣 Q版炸弹人</h1>
+            <p>Bomberman Adventure</p>
+        </div>
+        <div id="phaser-game"></div>
+        <div id="ui-overlay">
+            <div id="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">关卡:</span>
+                    <span id="level-display" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">生命:</span>
+                    <span id="lives-display" class="stat-value">❤️❤️❤️</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">炸弹:</span>
+                    <span id="bombs-display" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">范围:</span>
+                    <span id="range-display" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">分数:</span>
+                    <span id="score-display" class="stat-value">0</span>
+                </div>
+            </div>
+            <div id="controls-hint">
+                <span>WASD/方向键:移动 | 空格:放炸弹 | Shift:冲刺</span>
+            </div>
+        </div>
+        <div id="level-selector" class="modal">
+            <div class="modal-content">
+                <h2>选择关卡</h2>
+                <div id="level-buttons"></div>
+                <button id="start-random" class="btn primary">随机关卡</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/systems/AudioManager.js"></script>
+    <script src="js/systems/MapGenerator.js"></script>
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Bomb.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    <script src="js/entities/PowerUp.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/UIScene.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
