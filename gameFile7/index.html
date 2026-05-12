@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球冠军 - Soccer Champion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-menu" class="menu-screen">
+            <h1>⚽ 足球冠军</h1>
+            <div class="menu-buttons">
+                <button id="btn-quick-match" class="menu-btn">快速比赛</button>
+                <button id="btn-tournament" class="menu-btn">世界杯</button>
+                <button id="btn-penalty" class="menu-btn">点球大战</button>
+                <button id="btn-settings" class="menu-btn">阵型设置</button>
+            </div>
+            <div class="controls-info">
+                <h3>操作说明</h3>
+                <p>方向键 - 移动球员</p>
+                <p>A键 - 短传 / 切换球员</p>
+                <p>S键 - 长传 / 射门</p>
+                <p>D键 - 滑铲 / 断球</p>
+            </div>
+        </div>
+
+        <div id="formation-screen" class="menu-screen hidden">
+            <h2>阵型设置</h2>
+            <div class="formation-selector">
+                <button class="formation-btn" data-formation="442">4-4-2</button>
+                <button class="formation-btn" data-formation="433">4-3-3</button>
+                <button class="formation-btn" data-formation="352">3-5-2</button>
+                <button class="formation-btn" data-formation="532">5-3-2</button>
+            </div>
+            <div class="tactic-selector">
+                <h3>战术选择</h3>
+                <button class="tactic-btn" data-tactic="attack">全员进攻</button>
+                <button class="tactic-btn" data-tactic="counter">防守反击</button>
+                <button class="tactic-btn" data-tactic="wing">边路突破</button>
+                <button class="tactic-btn" data-tactic="normal" >攻守平衡</button>
+            </div>
+            <button id="btn-back" class="menu-btn">返回</button>
+        </div>
+
+        <div id="penalty-screen" class="menu-screen hidden">
+            <h2>点球大战</h2>
+            <div class="penalty-info">
+                <p>方向键选择角度</p>
+                <p>按住S键蓄力，松开发射</p>
+            </div>
+            <button id="btn-start-penalty" class="menu-btn">开始点球</button>
+            <button id="btn-back-penalty" class="menu-btn">返回</button>
+        </div>
+
+        <div id="tournament-screen" class="menu-screen hidden">
+            <h2>世界杯</h2>
+            <div class="team-selector">
+                <button class="team-btn" data-team="brazil">🇧🇷 巴西</button>
+                <button class="team-btn" data-team="germany">🇩🇪 德国</button>
+                <button class="team-btn" data-team="argentina">🇦🇷 阿根廷</button>
+                <button class="team-btn" data-team="france">🇫🇷 法国</button>
+                <button class="team-btn" data-team="spain">🇪🇸 西班牙</button>
+                <button class="team-btn" data-team="italy">🇮🇹 意大利</button>
+            </div>
+            <button id="btn-start-tournament" class="menu-btn">开始征程</button>
+            <button id="btn-back-tournament" class="menu-btn">返回</button>
+        </div>
+
+        <div id="phaser-game"></div>
+
+        <div id="game-hud" class="hidden">
+            <div class="score-board">
+                <span id="team1-name">主队</span>
+                <span id="score">0 - 0</span>
+                <span id="team2-name">客队</span>
+            </div>
+            <div class="game-info">
+                <span id="game-time">00:00</span>
+                <span id="possession">控球率: 50%</span>
+            </div>
+            <div class="tactic-panel">
+                <button class="tactic-btn" data-tactic="attack">进攻</button>
+                <button class="tactic-btn" data-tactic="normal">平衡</button>
+                <button class="tactic-btn" data-tactic="defend">防守</button>
+            </div>
+            <button id="btn-pause" class="pause-btn">暂停</button>
+        </div>
+
+        <div id="pause-menu" class="menu-screen hidden">
+            <h2>游戏暂停</h2>
+            <button id="btn-resume" class="menu-btn">继续比赛</button>
+            <button id="btn-restart" class="menu-btn">重新开始</button>
+            <button id="btn-quit" class="menu-btn">退出比赛</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.3.2/dist/pixi.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ball.js"></script>
+    <script src="js/tactics.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/penalty.js"></script>
+    <script src="js/main-scene.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
