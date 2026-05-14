@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物大战僵尸 - Plants vs Zombies</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1 class="game-title">植物大战僵尸</h1>
+                <p class="subtitle">Plants vs Zombies</p>
+                <button id="start-btn" class="btn primary-btn">开始游戏</button>
+                <button id="how-to-play-btn" class="btn secondary-btn">游戏说明</button>
+                <div class="sound-toggle">
+                    <label>
+                        <input type="checkbox" id="sound-checkbox" checked>
+                        <span>音效</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="how-to-play-screen" class="screen">
+            <div class="instructions-content">
+                <h2>游戏说明</h2>
+                <div class="instructions-list">
+                    <p>🌻 点击阳光收集资源</p>
+                    <p>🌱 选择植物卡片后点击草坪种植</p>
+                    <p>🧟 阻止僵尸到达左侧房屋</p>
+                    <p>💡 合理搭配植物，策略制胜！</p>
+                </div>
+                <button id="back-btn" class="btn primary-btn">返回</button>
+            </div>
+        </div>
+
+        <div id="level-select-screen" class="screen">
+            <div class="level-select-content">
+                <h2>选择关卡</h2>
+                <div id="level-grid" class="level-grid"></div>
+                <button id="back-to-start-btn" class="btn secondary-btn">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="plant-select-screen" class="screen">
+            <div class="plant-select-content">
+                <h2>选择你的植物</h2>
+                <p class="level-info">关卡 <span id="current-level-num">1</span></p>
+                <div class="plant-selection-area">
+                    <div id="available-plants" class="available-plants"></div>
+                    <div class="selected-plants-container">
+                        <p>已选择植物：</p>
+                        <div id="selected-plants" class="selected-plants"></div>
+                    </div>
+                </div>
+                <div class="plant-select-buttons">
+                    <button id="back-to-levels-btn" class="btn secondary-btn">返回关卡</button>
+                    <button id="start-battle-btn" class="btn primary-btn">开始战斗！</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-ui">
+                <div class="top-bar">
+                    <div class="sun-display">
+                        <span class="sun-icon">☀️</span>
+                        <span id="sun-count">50</span>
+                    </div>
+                    <div id="plant-cards" class="plant-cards"></div>
+                    <button id="pause-btn" class="btn small-btn">暂停</button>
+                </div>
+                
+                <div id="wave-indicator" class="wave-indicator hidden">
+                    <span class="wave-text">一大波僵尸正在接近！</span>
+                </div>
+                
+                <canvas id="game-canvas"></canvas>
+                
+                <div class="game-info">
+                    <span>关卡: <span id="level-display">1</span></span>
+                    <span>僵尸剩余: <span id="zombies-left">0</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="pause-screen" class="screen overlay-screen">
+            <div class="pause-content">
+                <h2>游戏暂停</h2>
+                <button id="resume-btn" class="btn primary-btn">继续游戏</button>
+                <button id="restart-btn" class="btn secondary-btn">重新开始</button>
+                <button id="quit-btn" class="btn secondary-btn">退出游戏</button>
+            </div>
+        </div>
+
+        <div id="victory-screen" class="screen overlay-screen">
+            <div class="result-content victory">
+                <h2>🎉 胜利！</h2>
+                <p>恭喜你成功保卫了房屋！</p>
+                <button id="next-level-btn" class="btn primary-btn">下一关</button>
+                <button id="victory-restart-btn" class="btn secondary-btn">重玩本关</button>
+                <button id="victory-quit-btn" class="btn secondary-btn">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="defeat-screen" class="screen overlay-screen">
+            <div class="result-content defeat">
+                <h2>💀 失败...</h2>
+                <p>僵尸入侵了你的房屋！</p>
+                <button id="try-again-btn" class="btn primary-btn">再试一次</button>
+                <button id="defeat-quit-btn" class="btn secondary-btn">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="js/config/constants.js"></script>
+    <script src="js/config/config.js"></script>
+    <script src="js/utils/resourceLoader.js"></script>
+    <script src="js/systems/audioManager.js"></script>
+    <script src="js/entities/plant.js"></script>
+    <script src="js/entities/plants/peashooter.js"></script>
+    <script src="js/entities/plants/sunflower.js"></script>
+    <script src="js/entities/plants/wallnut.js"></script>
+    <script src="js/entities/plants/cherrybomb.js"></script>
+    <script src="js/entities/plants/snowpea.js"></script>
+    <script src="js/entities/zombie.js"></script>
+    <script src="js/entities/zombies/normalZombie.js"></script>
+    <script src="js/entities/zombies/coneheadZombie.js"></script>
+    <script src="js/entities/zombies/bucketheadZombie.js"></script>
+    <script src="js/entities/zombies/polevaultingZombie.js"></script>
+    <script src="js/entities/projectile.js"></script>
+    <script src="js/entities/sunDrop.js"></script>
+    <script src="js/systems/gridSystem.js"></script>
+    <script src="js/systems/waveManager.js"></script>
+    <script src="js/ui/uiManager.js"></script>
+    <script src="js/ui/plantSelector.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
