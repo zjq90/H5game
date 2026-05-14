@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推箱子 - 益智游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🎮 推箱子</h1>
+            <div class="game-info">
+                <span id="level-display">关卡: 1</span>
+                <span id="moves-display">步数: 0</span>
+                <span id="pushes-display">推箱: 0</span>
+            </div>
+        </header>
+
+        <div class="game-board">
+            <canvas id="gameCanvas" width="480" height="480"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="level-selector">
+                <label for="levelSelect">选择关卡:</label>
+                <select id="levelSelect">
+                    <option value="0">关卡 1 - 初级</option>
+                    <option value="1">关卡 2 - 中级</option>
+                    <option value="2">关卡 3 - 高级</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button id="undoBtn" class="btn">↩ 撤销一步</button>
+                <button id="resetBtn" class="btn">🔄 重置本关</button>
+                <button id="soundBtn" class="btn">🔊 音效</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>🎯 操作说明：使用方向键 ↑↓←→ 移动角色，将所有箱子推到黄色目标点即可通关！</p>
+        </div>
+    </div>
+
+    <div id="winModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 恭喜通关！</h2>
+            <p id="winStats"></p>
+            <div class="modal-buttons">
+                <button id="nextLevelBtn" class="btn">下一关</button>
+                <button id="replayBtn" class="btn">重玩本关</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
