@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国风麻将</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="loading-screen">
+            <div class="loading-content">
+                <h1 class="chinese-title">🀄 中国风麻将 🀄</h1>
+                <div class="loading-spinner"></div>
+                <p class="loading-text">游戏加载中...</p>
+            </div>
+        </div>
+        
+        <div id="menu-screen" class="hidden">
+            <div class="menu-content">
+                <h1 class="chinese-title">🀄 中国风麻将 🀄</h1>
+                <div class="menu-panel">
+                    <div class="rule-selection">
+                        <h3>选择玩法</h3>
+                        <div class="rule-buttons">
+                            <button class="rule-btn active" data-rule="sichuan">四川麻将</button>
+                            <button class="rule-btn" data-rule="guangdong">广东麻将</button>
+                            <button class="rule-btn" data-rule="guobiao">国标麻将</button>
+                            <button class="rule-btn" data-rule="two-player">二人对战</button>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-selection">
+                        <h3>AI难度</h3>
+                        <div class="difficulty-buttons">
+                            <button class="diff-btn" data-diff="easy">简单</button>
+                            <button class="diff-btn active" data-diff="normal">普通</button>
+                            <button class="diff-btn" data-diff="hard">困难</button>
+                        </div>
+                    </div>
+                    
+                    <button id="start-game" class="start-btn">开始游戏</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="hidden">
+            <div class="game-info-bar">
+                <div class="info-item">
+                    <span class="info-label">局数:</span>
+                    <span id="round-count" class="info-value">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">剩余:</span>
+                    <span id="tiles-left" class="info-value">56</span>
+                </div>
+                <div class="info-item dealer-indicator">
+                    <span class="dealer-icon">庄</span>
+                    <span id="dealer-name" class="info-value">东家</span>
+                </div>
+                <div class="info-item">
+                    <div class="countdown-bar">
+                        <div id="countdown-progress" class="countdown-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="phaser-game"></div>
+            
+            <div class="action-buttons">
+                <button id="btn-chi" class="action-btn chi-btn disabled">吃</button>
+                <button id="btn-peng" class="action-btn peng-btn disabled">碰</button>
+                <button id="btn-gang" class="action-btn gang-btn disabled">杠</button>
+                <button id="btn-hu" class="action-btn hu-btn disabled">胡</button>
+                <button id="btn-guo" class="action-btn guo-btn disabled">过</button>
+                <button id="btn-suggest" class="action-btn suggest-btn">💡 建议出牌</button>
+            </div>
+        </div>
+        
+        <div id="hu-popup" class="popup hidden">
+            <div class="popup-content">
+                <h2 id="hu-title">胡牌了!</h2>
+                <p id="hu-type">平胡</p>
+                <p id="hu-fans">1番</p>
+                <button id="hu-continue" class="popup-btn">继续</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="src/js/core/MahjongTile.js"></script>
+    <script src="src/js/core/MahjongHand.js"></script>
+    <script src="src/js/core/Rules.js"></script>
+    <script src="src/js/ai/AIPlayer.js"></script>
+    <script src="src/js/audio/AudioManager.js"></script>
+    <script src="src/js/game/GameScene.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
