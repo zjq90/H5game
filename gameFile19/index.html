@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗牛游戏 - Bull Poker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-header">
+            <h1>🎴 斗牛游戏</h1>
+            <div id="player-info">
+                <span id="coins-display">💰 金币: 1000</span>
+                <span id="round-display">回合: 1</span>
+            </div>
+        </div>
+        <div id="phaser-game"></div>
+        <div id="game-controls">
+            <button id="start-btn" class="btn btn-primary">开始游戏</button>
+            <button id="restart-btn" class="btn btn-secondary" style="display:none;">重新开始</button>
+            <button id="settings-btn" class="btn btn-secondary">设置</button>
+        </div>
+        <div id="bet-controls" style="display:none;">
+            <div class="bet-section">
+                <label>下注金额:</label>
+                <input type="range" id="bet-slider" min="10" max="100" value="50">
+                <span id="bet-value">50</span>
+            </div>
+            <div class="bet-buttons">
+                <button id="fold-btn" class="btn btn-danger">弃牌</button>
+                <button id="call-btn" class="btn btn-info">跟注</button>
+                <button id="raise-btn" class="btn btn-warning">加注</button>
+                <button id="allin-btn" class="btn btn-success">All-in</button>
+            </div>
+            <div id="countdown-timer">
+                <span>剩余时间: </span>
+                <span id="timer-display">30</span>
+                <span>秒</span>
+            </div>
+        </div>
+        <div id="game-result" style="display:none;">
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+        </div>
+    </div>
+    
+    <div id="settings-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h2>游戏设置</h2>
+            <div class="setting-group">
+                <label>AI难度:</label>
+                <select id="ai-difficulty">
+                    <option value="easy">简单</option>
+                    <option value="medium" selected>中等</option>
+                    <option value="hard">困难</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>玩家数量:</label>
+                <select id="player-count">
+                    <option value="4">4人</option>
+                    <option value="5">5人</option>
+                    <option value="6" selected>6人</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>音效:</label>
+                <input type="checkbox" id="sound-enabled" checked>
+            </div>
+            <button id="save-settings" class="btn btn-primary">保存</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="js/utils/config.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/audioManager.js"></script>
+    <script src="js/objects/Card.js"></script>
+    <script src="js/objects/Player.js"></script>
+    <script src="js/objects/AIPlayer.js"></script>
+    <script src="js/objects/GameLogic.js"></script>
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/PreloadScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            audioManager.init();
+            
+            const startBtn = document.getElementById('start-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const settingsBtn = document.getElementById('settings-btn');
+            const settingsModal = document.getElementById('settings-modal');
+            const saveSettingsBtn = document.getElementById('save-settings');
+            const betSlider = document.getElementById('bet-slider');
+            const betValue = document.getElementById('bet-value');
+            const foldBtn = document.getElementById('fold-btn');
+            const callBtn = document.getElementById('call-btn');
+            const raiseBtn = document.getElementById('raise-btn');
+            const allInBtn = document.getElementById('allin-btn');
+            
+            betSlider.addEventListener('input', () => {
+                betValue.textContent = betSlider.value;
+            });
+            
+            startBtn.addEventListener('click', () => {
+                audioManager.playClick();
+                console.log('开始游戏按钮被点击');
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    game.scene.keys.GameScene.startGame();
+                } else {
+                    console.error('游戏场景未初始化');
+                }
+            });
+            
+            restartBtn.addEventListener('click', () => {
+                audioManager.playClick();
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    game.scene.keys.GameScene.restartGame();
+                }
+            });
+            
+            settingsBtn.addEventListener('click', () => {
+                audioManager.playClick();
+                settingsModal.style.display = 'flex';
+            });
+            
+            saveSettingsBtn.addEventListener('click', () => {
+                audioManager.playClick();
+                const difficultySelect = document.getElementById('ai-difficulty');
+                const playerCountSelect = document.getElementById('player-count');
+                const soundEnabled = document.getElementById('sound-enabled');
+                
+                const aiDifficulty = difficultySelect.value;
+                const playerCount = parseInt(playerCountSelect.value);
+                audioManager.setEnabled(soundEnabled.checked);
+                
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    const gameScene = game.scene.keys.GameScene;
+                    gameScene.aiDifficulty = aiDifficulty;
+                    gameScene.playerCount = playerCount;
+                }
+                
+                settingsModal.style.display = 'none';
+                console.log(`设置已保存: 难度=${aiDifficulty}, 玩家数=${playerCount}`);
+            });
+            
+            foldBtn.addEventListener('click', () => {
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    const gameScene = game.scene.keys.GameScene;
+                    if (gameScene.gameState === GameConfig.GAME_STATES.BETTING) {
+                        audioManager.playFold();
+                        gameScene.playerFold();
+                    }
+                }
+            });
+            
+            callBtn.addEventListener('click', () => {
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    const gameScene = game.scene.keys.GameScene;
+                    if (gameScene.gameState === GameConfig.GAME_STATES.BETTING) {
+                        audioManager.playBet();
+                        gameScene.playerCall();
+                    }
+                }
+            });
+            
+            raiseBtn.addEventListener('click', () => {
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    const gameScene = game.scene.keys.GameScene;
+                    if (gameScene.gameState === GameConfig.GAME_STATES.BETTING) {
+                        audioManager.playRaise();
+                        const amount = parseInt(betSlider.value);
+                        gameScene.playerRaise(amount);
+                    }
+                }
+            });
+            
+            allInBtn.addEventListener('click', () => {
+                if (game && game.scene && game.scene.keys.GameScene) {
+                    const gameScene = game.scene.keys.GameScene;
+                    if (gameScene.gameState === GameConfig.GAME_STATES.BETTING) {
+                        audioManager.playRaise();
+                        gameScene.playerAllIn();
+                    }
+                }
+            });
+            
+            console.log('DOM已加载，按钮事件已绑定');
+        });
+    </script>
+</body>
+</html>
