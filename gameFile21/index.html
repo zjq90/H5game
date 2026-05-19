@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弓箭手对决 - Archers Battle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="ui-overlay">
+        <div id="main-menu" class="menu-screen">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h1 class="game-title">🏹 弓箭手对决</h1>
+                <p class="game-subtitle">Archers Battle</p>
+                <div class="menu-buttons">
+                    <button id="btn-start" class="menu-btn primary">开始游戏</button>
+                    <button id="btn-characters" class="menu-btn">角色选择</button>
+                    <button id="btn-shop" class="menu-btn">游戏商城</button>
+                    <button id="btn-settings" class="menu-btn">游戏设置</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="character-select" class="menu-screen hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>选择你的弓箭手</h2>
+                <div id="character-list" class="character-list"></div>
+                <div class="character-info" id="character-info"></div>
+                <div class="menu-buttons">
+                    <button id="btn-char-confirm" class="menu-btn primary">确认选择</button>
+                    <button id="btn-char-back" class="menu-btn">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="battle-prep" class="menu-screen hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>战斗准备</h2>
+                <div class="battle-prep-grid">
+                    <div class="player-info">
+                        <h3>玩家</h3>
+                        <div id="player-char-display"></div>
+                    </div>
+                    <div class="vs-text">VS</div>
+                    <div class="enemy-info">
+                        <h3>对手</h3>
+                        <div id="enemy-char-display"></div>
+                    </div>
+                </div>
+                <div class="difficulty-select">
+                    <h4>选择难度：</h4>
+                    <button class="diff-btn" data-diff="easy">简单</button>
+                    <button class="diff-btn active" data-diff="normal">普通</button>
+                    <button class="diff-btn" data-diff="hard">困难</button>
+                </div>
+                <div class="level-select">
+                    <h4>选择关卡：</h4>
+                    <div id="level-buttons"></div>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-battle-start" class="menu-btn primary">开始战斗</button>
+                    <button id="btn-battle-back" class="menu-btn">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="shop" class="menu-screen hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>游戏商城</h2>
+                <div class="shop-tabs">
+                    <button class="shop-tab active" data-tab="characters">角色</button>
+                    <button class="shop-tab" data-tab="items">道具</button>
+                </div>
+                <div class="shop-content">
+                    <div id="shop-characters" class="shop-panel"></div>
+                    <div id="shop-items" class="shop-panel hidden"></div>
+                </div>
+                <div class="player-coins">
+                    💰 金币: <span id="coins-display">1000</span>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-shop-back" class="menu-btn">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-result" class="menu-screen hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2 id="result-title">战斗结束</h2>
+                <div class="result-stats">
+                    <div class="stat-row">
+                        <span>胜负：</span>
+                        <span id="result-winner">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>伤害输出：</span>
+                        <span id="result-damage">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>命中次数：</span>
+                        <span id="result-hits">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>获得金币：</span>
+                        <span id="result-coins">0</span>
+                    </div>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-rematch" class="menu-btn primary">再来一局</button>
+                    <button id="btn-result-menu" class="menu-btn">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-hud" class="game-hud hidden">
+            <div class="hud-top">
+                <div class="player-hud">
+                    <div class="health-bar">
+                        <div class="health-fill" id="player-health"></div>
+                        <span class="health-text">❤️ <span id="player-health-text">100</span></span>
+                    </div>
+                    <div class="energy-bar">
+                        <div class="energy-fill" id="player-energy"></div>
+                        <span class="energy-text">⚡ <span id="player-energy-text">100</span></span>
+                    </div>
+                </div>
+                <div class="enemy-hud">
+                    <div class="health-bar">
+                        <div class="health-fill" id="enemy-health"></div>
+                        <span class="health-text">❤️ <span id="enemy-health-text">100</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="skill-bar">
+                    <button class="skill-btn" id="skill-btn" title="特殊技能 (Q)">
+                        <span class="skill-icon">🌟</span>
+                        <div class="skill-cooldown" id="skill-cooldown"></div>
+                    </button>
+                </div>
+                <div class="item-bar" id="item-bar"></div>
+                <div class="controls-hint">
+                    WASD移动 | 鼠标瞄准 | 左键射击 | Q技能
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
