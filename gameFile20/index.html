@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纸牌连连看</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <h1>纸牌连连看</h1>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p class="loading-text">正在加载资源...</p>
+            </div>
+        </div>
+
+        <div id="main-menu" class="screen">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h1 class="game-title">🃏 纸牌连连看</h1>
+                <div class="menu-buttons">
+                    <button id="btn-start" class="menu-btn primary">🎮 开始游戏</button>
+                    <button id="btn-levels" class="menu-btn">📋 关卡选择</button>
+                    <button id="btn-rank" class="menu-btn">🏆 排行榜</button>
+                    <button id="btn-user" class="menu-btn">👤 用户中心</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-select" class="screen">
+            <div class="level-header">
+                <h2>关卡选择</h2>
+                <button id="btn-back-menu" class="back-btn">← 返回</button>
+            </div>
+            <div id="level-grid" class="level-grid"></div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">关卡</span>
+                        <span id="current-level" class="info-value">1</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">分数</span>
+                        <span id="current-score" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">目标</span>
+                        <span id="target-score" class="info-value">1000</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">时间</span>
+                        <span id="time-left" class="info-value">180</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">连击</span>
+                        <span id="combo-count" class="info-value">0</span>
+                    </div>
+                </div>
+                <button id="btn-pause" class="pause-btn">⏸️</button>
+            </div>
+
+            <div id="game-board" class="game-board"></div>
+
+            <div class="game-toolbar">
+                <button id="btn-hint" class="tool-btn" title="提示">
+                    <span class="tool-icon">💡</span>
+                    <span class="tool-count" id="hint-count">3</span>
+                </button>
+                <button id="btn-shuffle" class="tool-btn" title="重排">
+                    <span class="tool-icon">🔀</span>
+                    <span class="tool-count" id="shuffle-count">2</span>
+                </button>
+                <button id="btn-addtime" class="tool-btn" title="加时">
+                    <span class="tool-icon">⏰</span>
+                    <span class="tool-count" id="addtime-count">2</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <h2>游戏暂停</h2>
+                <div class="modal-buttons">
+                    <button id="btn-resume" class="modal-btn primary">继续游戏</button>
+                    <button id="btn-restart" class="modal-btn">重新开始</button>
+                    <button id="btn-quit" class="modal-btn">退出游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="win-modal" class="modal">
+            <div class="modal-content win-content">
+                <h2>🎉 恭喜通关！</h2>
+                <div class="result-info">
+                    <p>关卡: <span id="win-level">1</span></p>
+                    <p>得分: <span id="win-score">0</span></p>
+                    <p>奖励: <span id="win-reward">+100</span></p>
+                </div>
+                <div class="modal-buttons">
+                    <button id="btn-next-level" class="modal-btn primary">下一关</button>
+                    <button id="btn-win-menu" class="modal-btn">返回菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lose-modal" class="modal">
+            <div class="modal-content lose-content">
+                <h2>💔 游戏失败</h2>
+                <div class="result-info">
+                    <p>关卡: <span id="lose-level">1</span></p>
+                    <p>得分: <span id="lose-score">0</span></p>
+                    <p>目标: <span id="lose-target">1000</span></p>
+                </div>
+                <div class="modal-buttons">
+                    <button id="btn-retry" class="modal-btn primary">再试一次</button>
+                    <button id="btn-lose-menu" class="modal-btn">返回菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rank-screen" class="screen">
+            <div class="level-header">
+                <h2>🏆 排行榜</h2>
+                <button id="btn-back-rank" class="back-btn">← 返回</button>
+            </div>
+            <div class="rank-list">
+                <div class="rank-item">
+                    <span class="rank-num">1</span>
+                    <span class="rank-name">玩家1</span>
+                    <span class="rank-score">12580</span>
+                </div>
+                <div class="rank-item">
+                    <span class="rank-num">2</span>
+                    <span class="rank-name">玩家2</span>
+                    <span class="rank-score">10200</span>
+                </div>
+                <div class="rank-item">
+                    <span class="rank-num">3</span>
+                    <span class="rank-name">玩家3</span>
+                    <span class="rank-score">8950</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="user-screen" class="screen">
+            <div class="level-header">
+                <h2>👤 用户中心</h2>
+                <button id="btn-back-user" class="back-btn">← 返回</button>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <h3>游客玩家</h3>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">已通关</span>
+                        <span class="stat-value" id="user-levels">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总积分</span>
+                        <span class="stat-value" id="user-total-score">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script src="js/config.js"></script>
+    <script src="js/audioManager.js"></script>
+    <script src="js/animationManager.js"></script>
+    <script src="js/levelManager.js"></script>
+    <script src="js/gameLogic.js"></script>
+    <script src="js/uiManager.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
