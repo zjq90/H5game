@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吃豆豆大冒险 - Pac-Man Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1 class="game-title">吃豆豆大冒险</h1>
+            <p class="subtitle">PAC-MAN ADVENTURE</p>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <p class="loading-text" id="loading-text">加载中...</p>
+        </div>
+    </div>
+    <div id="level-select-overlay" class="hidden">
+        <div class="level-select-content">
+            <h2>选择关卡</h2>
+            <div class="level-buttons" id="level-buttons"></div>
+            <button class="btn-back" onclick="closeLevelSelect()">返回</button>
+        </div>
+    </div>
+    <div id="pause-overlay" class="hidden">
+        <div class="pause-content">
+            <h2>游戏暂停</h2>
+            <button class="btn-primary" onclick="resumeGame()">继续游戏</button>
+            <button class="btn-secondary" onclick="restartLevel()">重新开始</button>
+            <button class="btn-secondary" onclick="goToMenu()">返回主菜单</button>
+        </div>
+    </div>
+    <script>
+        function showLevelSelect() {
+            document.getElementById('level-select-overlay').classList.remove('hidden');
+        }
+        function closeLevelSelect() {
+            document.getElementById('level-select-overlay').classList.add('hidden');
+        }
+        function resumeGame() {
+            document.getElementById('pause-overlay').classList.add('hidden');
+            if (window.gameScene) {
+                window.gameScene.resumeGame();
+            }
+        }
+        function restartLevel() {
+            document.getElementById('pause-overlay').classList.add('hidden');
+            if (window.gameScene) {
+                window.gameScene.restartLevel();
+            }
+        }
+        function goToMenu() {
+            document.getElementById('pause-overlay').classList.add('hidden');
+            if (window.gameScene) {
+                window.gameScene.goToMenu();
+            }
+        }
+    </script>
+    <script src="js/config/GameConfig.js"></script>
+    <script src="js/utils/LevelData.js"></script>
+    <script src="js/utils/MazeGenerator.js"></script>
+    <script src="js/utils/AudioManager.js"></script>
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    <script src="js/entities/Dot.js"></script>
+    <script src="js/entities/PowerUp.js"></script>
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/LevelSelectScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/GameOverScene.js"></script>
+    <script src="js/scenes/VictoryScene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
