@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淘金者 - Lode Runner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-canvas"></div>
+        <div id="loading-overlay">
+            <div class="loading-content">
+                <div class="pixel-text">LOADING...</div>
+                <div class="loading-bar">
+                    <div class="loading-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/spriteFactory.js"></script>
+    <script src="js/audio/audioManager.js"></script>
+    <script src="js/core/gameState.js"></script>
+    <script src="js/data/levels.js"></script>
+    <script src="js/entities/player.js"></script>
+    <script src="js/entities/enemy.js"></script>
+    <script src="js/entities/item.js"></script>
+    <script src="js/scenes/bootScene.js"></script>
+    <script src="js/scenes/menuScene.js"></script>
+    <script src="js/scenes/levelSelectScene.js"></script>
+    <script src="js/scenes/skinSelectScene.js"></script>
+    <script src="js/scenes/gameScene.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
