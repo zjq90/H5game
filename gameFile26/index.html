@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪人兄弟 - Snowman Bros</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+        <div id="loading-screen">
+            <div class="loading-content">
+                <h1>⛄ 雪人兄弟 ⛄</h1>
+                <div class="snowflakes"></div>
+                <p>游戏加载中...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            var el = document.getElementById('loading-screen');
+            if (el) {
+                el.innerHTML = '<div style="color:red;padding:20px;font-size:16px;"><h2>JS错误</h2><p>' + msg + '</p><p>' + url + ':' + line + ':' + col + '</p></div>';
+            }
+        };
+    </script>
+    <script src="config/GameConfig.js"></script>
+    <script src="config/Constants.js"></script>
+    <script src="src/utils/Helpers.js"></script>
+    <script src="src/systems/AudioManager.js"></script>
+    <script src="src/systems/PhysicsSystem.js"></script>
+    <script src="src/systems/InputManager.js"></script>
+    <script src="src/core/Game.js"></script>
+    <script src="src/entities/Player.js"></script>
+    <script src="src/entities/Snowball.js"></script>
+    <script src="src/entities/IceSculpture.js"></script>
+    <script src="src/entities/Enemy.js"></script>
+    <script src="src/entities/Boss.js"></script>
+    <script src="src/entities/PowerUp.js"></script>
+    <script src="src/entities/Platform.js"></script>
+    <script src="src/scenes/BaseScene.js"></script>
+    <script src="src/scenes/BootScene.js"></script>
+    <script src="src/scenes/MenuScene.js"></script>
+    <script src="src/scenes/LevelSelectScene.js"></script>
+    <script src="src/scenes/GameScene.js"></script>
+    <script src="src/scenes/BossScene.js"></script>
+    <script src="src/scenes/GameOverScene.js"></script>
+    <script src="src/scenes/VictoryScene.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
