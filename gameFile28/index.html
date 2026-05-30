@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泡泡龙 - Bubble Shooter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="loading-screen" class="overlay">
+            <div class="loading-content">
+                <h2>🎮 泡泡龙</h2>
+                <div class="loading-bar">
+                    <div id="loading-progress"></div>
+                </div>
+                <p>加载中...</p>
+            </div>
+        </div>
+        <div id="pause-menu" class="overlay hidden">
+            <div class="menu-content">
+                <h2>游戏暂停</h2>
+                <button id="resume-btn">继续游戏</button>
+                <button id="restart-btn">重新开始</button>
+                <button id="menu-btn">返回菜单</button>
+            </div>
+        </div>
+        <div id="game-over" class="overlay hidden">
+            <div class="menu-content">
+                <h2 id="game-over-title">游戏结束</h2>
+                <p id="final-score">最终得分: 0</p>
+                <button id="retry-btn">再来一次</button>
+                <button id="back-menu-btn">返回菜单</button>
+            </div>
+        </div>
+        <div id="main-menu" class="overlay">
+            <div class="menu-content">
+                <h1>🎈 泡泡龙 🎈</h1>
+                <p class="subtitle">经典休闲消除游戏</p>
+                <div class="mode-selector">
+                    <button id="single-player-btn" class="mode-btn active">单人模式</button>
+                    <button id="two-player-btn" class="mode-btn">双人对战</button>
+                </div>
+                <div id="level-select" class="level-grid">
+                </div>
+                <button id="start-btn" class="start-btn">开始游戏</button>
+                <div class="controls-info">
+                    <h3>操作说明</h3>
+                    <p>🖱️ 鼠标移动瞄准，左键发射</p>
+                    <p>⌨️ ESC 暂停游戏</p>
+                    <p>🎯 数字键 1-4 使用道具</p>
+                </div>
+            </div>
+        </div>
+        <div id="hud" class="hidden">
+            <div class="hud-left">
+                <div class="score-display">
+                    <span class="label">得分</span>
+                    <span id="score-value">0</span>
+                </div>
+                <div class="level-display">
+                    <span class="label">关卡</span>
+                    <span id="level-value">1</span>
+                </div>
+                <div class="combo-display">
+                    <span class="label">连击</span>
+                    <span id="combo-value">x1</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="next-bubble">
+                    <span class="label">下一个</span>
+                    <div id="next-bubble-preview"></div>
+                </div>
+                <div class="powerups">
+                    <div class="powerup-slot" data-key="1">
+                        <span class="key">1</span>
+                        <span id="powerup-1" class="powerup-icon">💥</span>
+                        <span id="powerup-1-count" class="count">0</span>
+                    </div>
+                    <div class="powerup-slot" data-key="2">
+                        <span class="key">2</span>
+                        <span id="powerup-2" class="powerup-icon">🛡️</span>
+                        <span id="powerup-2-count" class="count">0</span>
+                    </div>
+                    <div class="powerup-slot" data-key="3">
+                        <span class="key">3</span>
+                        <span id="powerup-3" class="powerup-icon">⚡</span>
+                        <span id="powerup-3-count" class="count">0</span>
+                    </div>
+                    <div class="powerup-slot" data-key="4">
+                        <span class="key">4</span>
+                        <span id="powerup-4" class="powerup-icon">🎁</span>
+                        <span id="powerup-4-count" class="count">0</span>
+                    </div>
+                </div>
+            </div>
+            <div id="warning-line" class="warning-line"></div>
+        </div>
+        <div id="player2-hud" class="hidden">
+            <div class="hud-left">
+                <div class="score-display">
+                    <span class="label">P2得分</span>
+                    <span id="p2-score-value">0</span>
+                </div>
+                <div class="powerups">
+                    <div class="powerup-slot" data-key="1">
+                        <span class="key">Q</span>
+                        <span id="p2-powerup-1" class="powerup-icon">💥</span>
+                        <span id="p2-powerup-1-count" class="count">0</span>
+                    </div>
+                    <div class="powerup-slot" data-key="2">
+                        <span class="key">W</span>
+                        <span id="p2-powerup-2" class="powerup-icon">🛡️</span>
+                        <span id="p2-powerup-2-count" class="count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
